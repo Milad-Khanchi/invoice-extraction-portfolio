@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+node_modules/
+dist/
+.DS_Store
+presentation/
+materials/
+Invoice Data Extraction-materials/
+results/
+outputs/
+scratch/
+.terraform/
+*.tfstate*
+*.tfvars*
+*.pem
+*.key

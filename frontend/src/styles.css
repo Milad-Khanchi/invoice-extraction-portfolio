@@ -1,0 +1,68 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #182d29;
+  background: #f5f6f2;
+  --green: #12644e;
+  --border: #d9e2dc;
+  --muted: #566963;
+}
+* { box-sizing: border-box }
+body, h1, h2, dd { margin: 0 }
+header { padding: 18px 0; background: white; border-bottom: 1px solid var(--border) }
+header b { font-size: 19px; letter-spacing: -.5px }
+.mark { display: inline-grid; place-items: center; background: var(--green); color: white; border-radius: 7px; margin-right: 6px; width: 32px; height: 32px; font-size: 23px }
+main, header > div { width: min(860px, 92%); margin: auto }
+main { padding: clamp(32px, 7vh, 80px) 0 }
+h1 { font: 500 clamp(34px, 5vw, 50px)/1.1 Georgia, serif; letter-spacing: -.04em }
+main > p { margin: 12px 0 30px; color: var(--muted) }
+small, dt { font-size: 13px; color: var(--muted) }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+.paper { background: white; padding: clamp(18px, 4vw, 32px); border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 5px 18px #15312706; margin-bottom: 22px; overflow-wrap: anywhere }
+button { border: none; font: 600 15px system-ui; background: var(--green); color: white; border-radius: 10px; padding: 14px 22px; cursor: pointer }
+header button { padding: 8px 12px }
+button:focus-visible { outline: 3px solid #df8b31; outline-offset: 3px }
+button:disabled { cursor: default; opacity: .6 }
+.drop { background: #f6fbf7; color: var(--green); border: 1.5px dashed #83ae9c; width: 100%; display: grid; justify-items: center; gap: 10px; padding: 48px 14px; font-size: 17px; overflow-wrap: anywhere }
+.drop svg { margin-bottom: 8px }
+.drop small { font-weight: 400 }
+.actions, .title { margin-top: 26px }
+.actions small { max-width: 410px }
+.secondary, .ready { color: var(--green) }
+.secondary { background: #eaf4ef }
+.warning, .review { color: #894309 }
+.warning { background: #fff5e4; border-radius: 8px; padding: 12px }
+.title strong { font-size: 23px }
+dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; padding: 20px 0 }
+.scroll { overflow-x: auto; margin-bottom: 24px }
+table { border-collapse: collapse; width: 100%; white-space: nowrap; font-variant-numeric: tabular-nums }
+th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-size: 14px }
+th { background: #f2f6f4 }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 160px }
+details { border-top: 1px solid var(--border); padding: 15px 0 }
+summary { font-weight: 600; cursor: pointer }
+h3 { font-size: 15px; margin-bottom: 4px }
+@media (max-width: 650px) {
+  dl { grid-template-columns: repeat(2,1fr) }
+  .actions button { width: 100% }
+  .drop { padding: 30px 10px }
+}
+.login { max-width: 430px; margin: auto }
+.login label { display: grid; gap: 6px; margin-top: 18px; font-weight: 600 }
+.login button { width: 100%; margin-top: 24px }
+input, select { background: white; font: inherit; padding: 11px; border: 1px solid #94aa9f; border-radius: 8px; color: inherit }
+select, .back { margin-bottom: 18px }
+.history-item { background: white; color: inherit; width: 100%; border-top: 1px solid var(--border); border-radius: 0; padding: 18px 8px; text-align: left }
+
+.filters { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 22px }
+.filters label { display: grid; gap: 5px; flex: 1; font-size: 14px; font-weight: 600 }
+.filters input, .filters select { min-width: 145px; margin: 0; font-weight: 400; height: 44px }
+.filters button { padding: 12px 16px }
+button:hover:enabled { filter: brightness(.94) }
+main:has(.document-view) { width: min(1450px, 94%) }
+.document-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start }
+.document-view pre { white-space: pre-wrap; font-size: 14px; line-height: 1.6 }
+.original a { color: var(--green); font-weight: 600 }
+.original img { display: block; width: 100%; margin-top: 22px; border: 1px solid var(--border) }
+@media (max-width: 950px) {
+  .document-view { grid-template-columns: minmax(0, 1fr); gap: 0 }
+}
