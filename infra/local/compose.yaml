@@ -1,4 +1,4 @@
-name: invoice-public-local
+name: ${STACK_NAME:-invoice-public}-local
 services:
   postgres:
     image: postgres:16-alpine
@@ -7,7 +7,7 @@ services:
       POSTGRES_DB: invoice
       POSTGRES_PASSWORD: ${INVOICE_DB_PASSWORD:?Run make db-init first}
     ports:
-      - "127.0.0.1:55432:5432"
+      - "127.0.0.1:${INVOICE_DB_PORT:-55432}:5432"
     volumes:
       - invoice-data:/var/lib/postgresql/data
     healthcheck:

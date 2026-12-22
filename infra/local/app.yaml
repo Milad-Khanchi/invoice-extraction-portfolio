@@ -1,4 +1,4 @@
-name: invoice-public-app
+name: ${STACK_NAME:-invoice-public}-app
 services:
   backend:
     image: invoice-backend:${IMAGE_TAG:-dev}
@@ -7,7 +7,7 @@ services:
       - ../../.env
     environment:
       INVOICE_MODE: local
-      APP_ORIGIN: http://127.0.0.1:8080
+      APP_ORIGIN: http://127.0.0.1:${APP_PORT:-8080}
     read_only: true
     tmpfs:
       - /tmp:mode=1777
@@ -21,7 +21,7 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
     read_only: true
     tmpfs:
       - /tmp:mode=1777

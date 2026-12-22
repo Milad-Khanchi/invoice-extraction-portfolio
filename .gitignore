@@ -24,3 +24,4 @@ scratch/
 *.plan
 tfplan
 crash*.log
+/.local-data/

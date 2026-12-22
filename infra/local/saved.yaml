@@ -15,4 +15,4 @@ services:
 networks:
   database:
     external: true
-    name: invoice-public-local_default
+    name: ${STACK_NAME:-invoice-public}-local_default

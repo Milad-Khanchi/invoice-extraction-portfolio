@@ -29,7 +29,7 @@ MODEL ?= google/gemini-3.1-flash-lite
 export MODEL
 
 setup:
-	uv sync --no-active --project backend --locked
+	uv sync --no-active --project backend --locked --python 3.12
 
 extract:
 	@test -n "$$INPUT" || { echo 'Set INPUT to one invoice path' >&2; exit 2; }
@@ -58,6 +58,8 @@ build-frontend:
 	npm --prefix frontend run build
 
 .PHONY: db-init db-up db-down db-migrate db-check
+STACK_NAME ?= invoice-public-$(shell pwd -P | cksum | cut -d" " -f1)
+export STACK_NAME
 DB_COMPOSE = docker compose --env-file .env.db -f infra/local/compose.yaml
 DB_ALEMBIC = $(BACKEND) $(if $(wildcard .env.db),--env-file .env.db) alembic -c backend/alembic.ini
 
@@ -88,9 +90,11 @@ start-saved: db-check
 	@python3 scripts/start.py
 
 .PHONY: build build-backend build-frontend-image containers-up containers-saved containers-user containers-smoke containers-down
-IMAGE_TAG ?= public-dev
+IMAGE_TAG ?= $(STACK_NAME)
 export IMAGE_TAG
-ORIGINALS_DIR ?= $(HOME)/.local/share/invoice-extraction-public/originals
+ORIGINALS_DIR ?= $(CURDIR)/.local-data/originals
+APP_PORT ?= 8080
+export APP_PORT
 APP_COMPOSE = docker compose -f infra/local/app.yaml
 SAVED_COMPOSE = HOST_UID=$$(id -u) HOST_GID=$$(id -g) ORIGINALS_DIR="$(ORIGINALS_DIR)" $(APP_COMPOSE) --env-file .env.db -f infra/local/saved.yaml
 
@@ -104,7 +108,7 @@ build-frontend-image:
 
 containers-up:
 	@$(APP_COMPOSE) up -d --build --wait
-	@python3 scripts/smoke.py --port 8080 --mode local
+	@python3 scripts/smoke.py --port "$(APP_PORT)" --mode local
 
 containers-saved: db-up
 	@mkdir -p -m 700 "$(ORIGINALS_DIR)"
@@ -113,13 +117,13 @@ ifneq ($(SKIP_BUILD),1)
 endif
 	@$(SAVED_COMPOSE) run --rm --no-deps backend alembic upgrade head
 	@$(SAVED_COMPOSE) up -d --no-build --wait
-	@python3 scripts/smoke.py --port 8080 --mode saved
+	@python3 scripts/smoke.py --port "$(APP_PORT)" --mode saved
 
 containers-user:
 	@$(APP_COMPOSE) exec backend python -m invoices.create_user
 
 containers-smoke:
-	@python3 scripts/smoke.py --port 8080
+	@python3 scripts/smoke.py --port "$(APP_PORT)"
 	@$(APP_COMPOSE) exec -T backend python - < scripts/check_container.py
 
 containers-down:

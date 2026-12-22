@@ -6,47 +6,61 @@ Extract invoice headers and line items from PDFs and images. The Python API read
 
 ## Run locally
 
-Install Python 3.12, uv, Node.js 22 or later, Poppler and Tesseract with English language data. From the repository root run:
+Run the commands from the repository root. Use `make help` for a summary. On first use, create your local settings file and set `OPENROUTER_API_KEY` in it. Extraction sends invoice content to the model provider and can incur charges. Use fictional invoices for testing.
 
 ```sh
-uv sync --project backend --locked
-npm ci --prefix frontend
-cp .env.example .env
+cp -n .env.example .env
 ```
 
-Set your OpenRouter key in the local `.env` file. Uploaded invoice content goes to the configured model provider and extraction can incur charges. Use fictional invoices for testing.
-
-Start the API in one terminal:
+For development, install Make, Python 3.12, uv, Node.js 22.12+ with npm, Poppler, and Tesseract with English language data. Then run:
 
 ```sh
-PYTHONPATH=backend/src uv run --project backend --locked --env-file .env uvicorn invoices.api.main:app --host 127.0.0.1 --port 8000
+make setup-app
+make start
 ```
 
-In another terminal run `npm --prefix frontend run dev` and open http://127.0.0.1:5173. The default stateless mode processes one invoice per file.
-
-## Check the application
-
-```sh
-PYTHONPATH=backend/src uv run --project backend --locked python -m unittest discover -s backend/tests
-npm --prefix frontend run build
-```
-
-## Cloud infrastructure
-
-See the [Terraform setup and test guide](infra/terraform/README.md) for the Cloud Run services, private networking, IAM and mocked infrastructure tests.
+Open [the local app](http://127.0.0.1:5173). The first command installs locked dependencies for both services. The second starts the API and frontend together in one terminal. Press Ctrl+C to stop them.
 
 ## Run with Docker Compose
 
-Install Docker with Compose v2 and Make. Copy `.env.example` to `.env` on first use and set your model key there. Run `make containers-up` to build and start the stateless app in the background. Open http://127.0.0.1:8080.
+With Docker Compose v2, Make, Python 3 and the local settings file above, choose a mode. Both serve the app at [localhost:8080](http://127.0.0.1:8080) and continue running after the terminal closes.
 
-For persistent invoice history, run `make containers-saved`, then `make containers-user` to create your first workspace and login. This mode uses PostgreSQL on loopback port 55432 and stores original files in `~/.local/share/invoice-extraction-public/originals`. Stop other local apps using ports 8080 or 55432 before starting this copy.
+| Goal | Command |
+| --- | --- |
+| Extract a file in stateless mode | `make containers-up` |
+| Start with PostgreSQL, sign-in and saved history | `make containers-saved` |
+| Create the first workspace and login after starting saved mode | `make containers-user` |
+| Verify the running app and OCR without a paid model call | `make containers-smoke` |
+| Stop the app | `make containers-down` |
+| Stop the saved-mode database | `make db-down` |
 
-Use `make containers-smoke` to check the running app and OCR without a model call. Use `make containers-down` to stop the app and `make db-down` to stop its database. Both preserve saved data. Run `make help` for the local development commands.
+Saved mode uses loopback port 55432 for PostgreSQL and stores original files under the ignored `.local-data/originals/` in this checkout. Docker keeps PostgreSQL in a volume named for the checkout. The stop commands preserve both. If another app occupies the default ports, use `make containers-saved APP_PORT=18080 INVOICE_DB_PORT=55433` on first setup. Use the chosen app port for subsequent app starts and smoke checks.
 
-## Development and evaluation
+Each checkout gets its own Docker project and database volume by default. To keep a stable Docker identity across directory renames, set `STACK_NAME` before first use and reuse that value.
 
-The [backend guide](backend/README.md) covers the API and CLI. The [frontend guide](frontend/README.md) covers the browser app. Use `make lint` and `make check` for local verification. Run `make test-db` with PostgreSQL tools on PATH for an isolated migration and saved-upload test.
+For an existing installation with saved data, keep its `.env.db`. To reuse the earlier public Docker stack, export `STACK_NAME=invoice-public` and set `ORIGINALS_DIR` to the directory containing your existing originals. For an existing non-Docker installation, set `INVOICE_STORAGE_DIR` to its previous originals directory. Fresh installations create their own storage automatically.
 
-The [research guide](research/README.md) describes the public benchmark inputs, model experiments and scoring commands. CI runs the offline checks and exercises the Docker images in stateless and saved mode.
+## Check and explore
 
-For a private Cloud Run deployment, set `GOOGLE_CLOUD_PROJECT` and select the intended gcloud identity and configuration. Use `make smoke-cloud-saved` to check access and health, or `make forward-cloud` to open a loopback preview.
+After `make setup-app`, these commands run without provider credentials.
+
+| Goal | Command |
+| --- | --- |
+| Check Python and frontend code style | `make lint` |
+| Run backend, research and tooling tests and build the frontend | `make check` |
+| Test saved uploads, tenant isolation and migrations in temporary PostgreSQL | `make test-db` (requires `initdb` and `pg_ctl` on PATH) |
+| Replay accept, vision and review decisions on synthetic cases | `make explain-routing` |
+
+For API and CLI examples, UI development, and benchmark scoring, see the [backend guide](backend/README.md), [frontend guide](frontend/README.md), and [research guide](research/README.md).
+
+## Preview an existing GCP deployment
+
+Run `make setup` to install the backend dependencies. Select a gcloud login with access to the deployed services, then run:
+
+```sh
+export GOOGLE_CLOUD_PROJECT="your-project-id"
+make smoke-cloud-saved
+make forward-cloud
+```
+
+The smoke check verifies service health and saved-mode access controls. The forwarder opens the [private preview](http://127.0.0.1:8181) until you press Ctrl+C. For a new deployment, follow the project, image, database and secret prerequisites in the [Terraform setup guide](infra/terraform/README.md).

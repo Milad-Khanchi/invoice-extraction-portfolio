@@ -149,7 +149,7 @@ def object_store() -> ObjectStore | LocalStore | GCSStore:
         except GCS_ERRORS:
             raise StorageError("configuration_failed") from None
     if not bucket and not endpoint:
-        return LocalStore(Path(os.getenv("INVOICE_STORAGE_DIR", "~/.local/share/invoice-extraction/originals")).expanduser())
+        return LocalStore(Path(os.getenv("INVOICE_STORAGE_DIR", ".local-data/originals")).expanduser())
     if not bucket:
         raise StorageError("not_configured")
     options = {}
