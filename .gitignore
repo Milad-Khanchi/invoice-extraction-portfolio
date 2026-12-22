@@ -19,3 +19,8 @@ scratch/
 *.tfvars*
 *.pem
 *.key
+!infra/terraform/environments/dev/tests/example.tfvars
+*.tfplan
+*.plan
+tfplan
+crash*.log

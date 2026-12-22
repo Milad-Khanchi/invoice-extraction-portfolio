@@ -28,3 +28,7 @@ In another terminal run `npm --prefix frontend run dev` and open http://127.0.0.
 PYTHONPATH=backend/src uv run --project backend --locked python -m unittest discover -s backend/tests
 npm --prefix frontend run build
 ```
+
+## Cloud infrastructure
+
+See the [Terraform setup and test guide](infra/terraform/README.md) for the Cloud Run services, private networking, IAM and mocked infrastructure tests.

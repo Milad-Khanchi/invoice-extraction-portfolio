@@ -1,0 +1,6 @@
+project_id           = "example-invoice-dev"
+github_owner_id      = "11111111"
+github_repository_id = "22222222"
+github_repository    = "example-org/invoice-promotion"
+frontend_digest      = "1111111111111111111111111111111111111111111111111111111111111111"
+backend_digest       = "2222222222222222222222222222222222222222222222222222222222222222"
