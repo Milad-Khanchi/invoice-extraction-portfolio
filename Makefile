@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := help
 .PHONY: help test check smoke
 help:
+	@echo "make extract INPUT=file.pdf        Extract one invoice to JSON (paid model call)"
 	@echo "make explain-routing               Replay routing decisions on synthetic invoices"
 	@echo "make benchmark-inputs / benchmark  Export a split / score prediction JSON"
 	@echo "make lint / test-db                Check source / test temporary PostgreSQL"

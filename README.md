@@ -21,6 +21,17 @@ make start
 
 Open [the local app](http://127.0.0.1:5173). The first command installs locked dependencies for both services. The second starts the API and frontend together in one terminal. Press Ctrl+C to stop them.
 
+## Extract an invoice from the command line
+
+For a file-to-JSON workflow, install Make, Python 3.12, uv, Poppler and Tesseract with English data, and set your OpenRouter key in `.env` as above. From the repository root, try the included synthetic invoice:
+
+```sh
+make setup
+make extract INPUT=research/tests/fixtures/raw/clean-us-clean-simple.pdf
+```
+
+The CLI writes `outputs/clean-us-clean-simple.json`. Use `INPUT="path/to/your invoice.pdf"` for your own document or `OUTPUT=another-directory` to choose a destination. Extraction makes a paid model request. Add `VISION=1` to allow one additional image request when the routing policy calls for it.
+
 ## Run with Docker Compose
 
 With Docker Compose v2, Make, Python 3 and the local settings file above, choose a mode. Both serve the app at [localhost:8080](http://127.0.0.1:8080) and continue running after the terminal closes.
