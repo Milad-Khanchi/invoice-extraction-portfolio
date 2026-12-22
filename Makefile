@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := help
 .PHONY: help test check smoke
 help:
+	@echo "make explain-routing               Replay routing decisions on synthetic invoices"
 	@echo "make benchmark-inputs / benchmark  Export a split / score prediction JSON"
 	@echo "make lint / test-db                Check source / test temporary PostgreSQL"
 	@echo "make forward-cloud                 Preview an existing private Cloud Run deployment"
@@ -219,3 +220,7 @@ smoke-cloud:
 
 smoke-cloud-saved:
 	@$(BACKEND) python scripts/smoke_cloud.py --saved
+
+.PHONY: explain-routing
+explain-routing:
+	@PYTHONPATH=backend/src:backend/tests uv run --no-active --project backend --locked python research/tests/show_routing.py
