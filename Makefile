@@ -1,6 +1,9 @@
 .DEFAULT_GOAL := help
 .PHONY: help test check smoke
 help:
+	@echo "make benchmark-inputs / benchmark  Export a split / score prediction JSON"
+	@echo "make lint / test-db                Check source / test temporary PostgreSQL"
+	@echo "make forward-cloud                 Preview an existing private Cloud Run deployment"
 	@echo "make setup-app / start          Install dependencies / start the local API and UI"
 	@echo "make build / containers-up     Build both images / run the stateless app in Docker"
 	@echo "make containers-saved          Start Docker with PostgreSQL and saved invoices"
@@ -9,9 +12,9 @@ help:
 	@echo "make containers-down / db-down Stop app / database and preserve saved data"
 	@echo "make test / check              Run backend tests / also build the frontend"
 
-test: test-backend
+test: test-backend test-research
 
-check: test build-frontend
+check: test build-frontend test-tools
 
 smoke:
 	@python3 scripts/smoke.py
@@ -120,3 +123,99 @@ containers-smoke:
 
 containers-down:
 	@$(APP_COMPOSE) down
+
+.PHONY: lint test-research test-db test-tools smoke-langfuse
+lint:
+	@$(BACKEND) ruff check backend scripts research
+	@npm --prefix frontend run lint
+
+test-research:
+	@PYTHONPATH=research/src uv run --no-active --project backend --locked python -m unittest discover -s research/tests -v
+
+test-db:
+	@$(BACKEND) python scripts/test_db.py
+
+test-tools:
+	@$(BACKEND) python -m unittest discover -s scripts -p test_smoke_cloud.py
+	@$(BACKEND) python -m unittest discover -s scripts -p test_forward_cloud.py
+	@python3 -m unittest discover -s scripts -p test_image_footprint.py
+
+smoke-langfuse:
+	@$(BACKEND) $(if $(wildcard .env),--env-file .env) python scripts/smoke_langfuse.py
+
+MLFLOW_PYTHON ?= uv run --no-project --python 3.12 --with mlflow==3.18.0 --with pydantic==2.14.4 python
+PYTHON ?= uv run --no-active --project backend --locked python
+RESEARCH_PYTHON = uv run --no-active --project backend --locked $(if $(wildcard .env),--env-file .env) python
+BENCHMARK = $(PYTHON) research/tests/benchmark.py
+SPLIT ?= dev
+
+benchmark-inputs:
+	@$(BENCHMARK) inputs --split "$(SPLIT)"
+
+benchmark-ingestion:
+	@$(PYTHON) research/tests/run_ingestion.py
+
+experiment-ingestion:
+	@$(MLFLOW_PYTHON) research/tests/track_ingestion.py
+
+experiment-semantic: test
+	@PYTHONPATH=research/src $(MLFLOW_PYTHON) research/tests/compare_semantic.py
+
+semantic-inputs:
+	@OMP_NUM_THREADS=4 uv run --python 3.12 --no-project --with mlx-lm==0.32.2 python research/tests/semantic_inputs.py
+
+mlflow-ui:
+	@mkdir -p results/local
+	@$(MLFLOW_PYTHON) -m mlflow server --backend-store-uri sqlite:///results/local/mlflow.db --host 127.0.0.1 --port 5050 --no-serve-artifacts --default-artifact-root "$(CURDIR)/results/local/artifacts"
+
+benchmark:
+	@test -n "$(PREDICTIONS)" || { echo 'Set PREDICTIONS to the saved JSON file' >&2; exit 2; }
+	@$(BENCHMARK) score --split "$(SPLIT)" --predictions "$(PREDICTIONS)"
+
+.PHONY: openrouter-inputs score-openrouter
+openrouter-inputs:
+	@PYTHONPATH=research/src $(RESEARCH_PYTHON) research/tests/openrouter_inputs.py $(MODELS)
+
+score-openrouter: test
+	@PYTHONPATH=research/src $(MLFLOW_PYTHON) research/tests/score_hosted.py
+
+.PHONY: paid-inputs score-paid
+paid-inputs:
+	@PYTHONPATH=research/src $(RESEARCH_PYTHON) research/tests/paid_inputs.py
+
+score-paid: test
+	@PYTHONPATH=research/src $(MLFLOW_PYTHON) research/tests/score_hosted.py --paid
+
+.PHONY: paid-dev-inputs score-paid-dev
+paid-dev-inputs:
+	@PYTHONPATH=research/src $(RESEARCH_PYTHON) research/tests/paid_inputs.py --dev
+
+score-paid-dev: test
+	@PYTHONPATH=research/src $(MLFLOW_PYTHON) research/tests/score_hosted.py --paid-dev
+
+.PHONY: prepare-vision vision-inputs score-vision
+prepare-vision:
+	@XDG_CACHE_HOME="$(CURDIR)/scratch/cache" PYTHONPATH=research/src $(PYTHON) research/tests/vision_inputs.py prepare
+
+vision-inputs:
+	@test -f scratch/vision/jobs.json || { echo "Run make prepare-vision first"; exit 1; }
+	@PYTHONPATH=research/src $(RESEARCH_PYTHON) research/tests/vision_inputs.py run
+
+score-vision: test
+	@PYTHONPATH=research/src $(MLFLOW_PYTHON) research/tests/score_vision.py
+
+
+.PHONY: calibrate
+calibrate:
+	@PYTHONPATH=backend/src:backend/tests $(MLFLOW_PYTHON) research/tests/calibrate.py
+
+
+.PHONY: forward-cloud smoke-cloud smoke-cloud-saved
+forward-cloud:
+	@$(BACKEND) python scripts/forward_cloud.py
+
+smoke-cloud:
+	@$(BACKEND) python scripts/smoke_cloud.py
+
+smoke-cloud-saved:
+	@$(BACKEND) python scripts/smoke_cloud.py --saved

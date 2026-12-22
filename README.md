@@ -40,3 +40,11 @@ Install Docker with Compose v2 and Make. Copy `.env.example` to `.env` on first 
 For persistent invoice history, run `make containers-saved`, then `make containers-user` to create your first workspace and login. This mode uses PostgreSQL on loopback port 55432 and stores original files in `~/.local/share/invoice-extraction-public/originals`. Stop other local apps using ports 8080 or 55432 before starting this copy.
 
 Use `make containers-smoke` to check the running app and OCR without a model call. Use `make containers-down` to stop the app and `make db-down` to stop its database. Both preserve saved data. Run `make help` for the local development commands.
+
+## Development and evaluation
+
+The [backend guide](backend/README.md) covers the API and CLI. The [frontend guide](frontend/README.md) covers the browser app. Use `make lint` and `make check` for local verification. Run `make test-db` with PostgreSQL tools on PATH for an isolated migration and saved-upload test.
+
+The [research guide](research/README.md) describes the public benchmark inputs, model experiments and scoring commands. CI runs the offline checks and exercises the Docker images in stateless and saved mode.
+
+For a private Cloud Run deployment, set `GOOGLE_CLOUD_PROJECT` and select the intended gcloud identity and configuration. Use `make smoke-cloud-saved` to check access and health, or `make forward-cloud` to open a loopback preview.

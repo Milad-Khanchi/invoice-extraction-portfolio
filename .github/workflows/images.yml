@@ -1,0 +1,32 @@
+name: Test service images
+
+on:
+  workflow_call:
+
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Test registry size accounting
+        run: python3 -m unittest discover -s scripts -p test_image_footprint.py
+      - name: Configure disposable local services without provider keys
+        run: |
+          printf 'OPENROUTER_API_KEY=offline-placeholder\nLANGFUSE_ENABLED=0\n' > .env
+      - name: Build and test anonymous mode
+        run: make containers-up
+      - name: Test the same images with PostgreSQL and login
+        run: |
+          make containers-down
+          make containers-saved SKIP_BUILD=1
+          make containers-smoke
+      - name: Shut down the disposable services
+        if: always()
+        run: |
+          make containers-down
+          if test -f .env.db; then make db-down; fi

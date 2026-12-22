@@ -1,0 +1,529 @@
+{
+  "revision": "835afa049c42b84bb618e54cf3ec2423ccaa48a5",
+  "cases": [
+    {
+      "doc_id": "clean-us-clean-simple",
+      "file": "clean-us-clean-simple.pdf",
+      "category": "clean",
+      "difficulty": "easy",
+      "kind": "invoice",
+      "description": "US invoice 'us_clean_simple': Three items, sales tax, no shipping or discount.",
+      "sha256": "6af9e34707a5b4f99d4a3df0eed3dee9c0d38a11ce5d365819cc4d56b3a95c9f",
+      "bytes": 2592,
+      "pages": 1,
+      "render": "pdf",
+      "severity": null,
+      "degradations": [],
+      "legibility": null,
+      "currency": "USD",
+      "tags": [
+        "fixture"
+      ],
+      "base_id": null,
+      "expected": {
+        "vendor_name": "Acme Industrial Supply Co",
+        "invoice_number": "ACM-100145",
+        "invoice_date": "2024-03-12",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": 346.5,
+        "tax": 25.99,
+        "total": 372.49,
+        "document_type": "invoice",
+        "lines": [
+          {
+            "description": "Industrial grade bolts, 1/2-inch x 2-inch (pack of 100)",
+            "amount": 194.0,
+            "alt_amounts": []
+          },
+          {
+            "description": "Heavy-duty steel washers (pack of 200)",
+            "amount": 64.0,
+            "alt_amounts": []
+          },
+          {
+            "description": "Threadlocker adhesive, blue, 10ml",
+            "amount": 88.5,
+            "alt_amounts": []
+          }
+        ],
+        "should_flag": false,
+        "references": [],
+        "scored": [
+          "vendor_name",
+          "invoice_number",
+          "invoice_date",
+          "currency",
+          "subtotal",
+          "tax",
+          "total",
+          "document_type",
+          "line_items",
+          "flag"
+        ],
+        "secondary": null,
+        "notes": ""
+      }
+    },
+    {
+      "doc_id": "multipage-2p-us-2",
+      "file": "multipage-2p-us-2.pdf",
+      "category": "multipage",
+      "difficulty": "medium",
+      "kind": "invoice",
+      "description": "2 pages, 24 lines continuing across pages, totals on the last page.",
+      "sha256": "b7c863905e815937916e71cbb14271ced4247f5ce8ac7bd0c72b0d99302dd4d6",
+      "bytes": 5066,
+      "pages": 2,
+      "render": "pdf",
+      "severity": null,
+      "degradations": [],
+      "legibility": null,
+      "currency": "USD",
+      "tags": [
+        "multipage",
+        "pages_2"
+      ],
+      "base_id": null,
+      "expected": {
+        "vendor_name": "Redwood Packaging Co",
+        "invoice_number": "021419",
+        "invoice_date": "2026-05-11",
+        "due_date": "2026-07-10",
+        "currency": "USD",
+        "subtotal": 66768.29,
+        "tax": 4006.1,
+        "total": 70774.39,
+        "document_type": "invoice",
+        "lines": [
+          {
+            "description": "Safety boots, steel toe, size 9",
+            "amount": 2491.28,
+            "alt_amounts": []
+          },
+          {
+            "description": "Brake pads, trailer axle set",
+            "amount": 1636.04,
+            "alt_amounts": []
+          },
+          {
+            "description": "Copy paper A4 80gsm, box of 5 reams",
+            "amount": 528.4,
+            "alt_amounts": []
+          },
+          {
+            "description": "Nitrile work gloves, size L (pack 12)",
+            "amount": 707.4,
+            "alt_amounts": []
+          },
+          {
+            "description": "LED work lamp 24V",
+            "amount": 1121.5,
+            "alt_amounts": []
+          },
+          {
+            "description": "Truck tyre 315/80R22.5 drive",
+            "amount": 14521.98,
+            "alt_amounts": []
+          },
+          {
+            "description": "Engine oil 15W-40, 20 L drum",
+            "amount": 2754.36,
+            "alt_amounts": []
+          },
+          {
+            "description": "Hex bolts M12 x 50 galvanised (box 50)",
+            "amount": 1396.5,
+            "alt_amounts": []
+          },
+          {
+            "description": "Pallet strapping kit",
+            "amount": 390.2,
+            "alt_amounts": []
+          },
+          {
+            "description": "Toner cartridge, black, high yield",
+            "amount": 1736.73,
+            "alt_amounts": []
+          },
+          {
+            "description": "Stretch wrap film 500mm x 300m",
+            "amount": 1679.68,
+            "alt_amounts": []
+          },
+          {
+            "description": "Angle grinder discs 115mm (10)",
+            "amount": 257.4,
+            "alt_amounts": []
+          },
+          {
+            "description": "Ratchet straps 50mm x 9m (4)",
+            "amount": 2249.88,
+            "alt_amounts": []
+          },
+          {
+            "description": "Hydraulic hose 1/2in, per metre",
+            "amount": 1674.45,
+            "alt_amounts": []
+          },
+          {
+            "description": "Air filter element, heavy duty",
+            "amount": 602.25,
+            "alt_amounts": []
+          },
+          {
+            "description": "Safety boots, steel toe, size 9 (batch 2)",
+            "amount": 3545.1,
+            "alt_amounts": []
+          },
+          {
+            "description": "Brake pads, trailer axle set (batch 2)",
+            "amount": 3935.1,
+            "alt_amounts": []
+          },
+          {
+            "description": "Copy paper A4 80gsm, box of 5 reams (batch 2)",
+            "amount": 800.87,
+            "alt_amounts": []
+          },
+          {
+            "description": "Nitrile work gloves, size L (pack 12) (batch 2)",
+            "amount": 308.88,
+            "alt_amounts": []
+          },
+          {
+            "description": "LED work lamp 24V (batch 2)",
+            "amount": 186.88,
+            "alt_amounts": []
+          },
+          {
+            "description": "Truck tyre 315/80R22.5 drive (batch 2)",
+            "amount": 18066.37,
+            "alt_amounts": []
+          },
+          {
+            "description": "Engine oil 15W-40, 20 L drum (batch 2)",
+            "amount": 4503.6,
+            "alt_amounts": []
+          },
+          {
+            "description": "Hex bolts M12 x 50 galvanised (box 50) (batch 2)",
+            "amount": 962.52,
+            "alt_amounts": []
+          },
+          {
+            "description": "Pallet strapping kit (batch 2)",
+            "amount": 710.92,
+            "alt_amounts": []
+          }
+        ],
+        "should_flag": false,
+        "references": [],
+        "scored": [
+          "vendor_name",
+          "invoice_number",
+          "invoice_date",
+          "currency",
+          "subtotal",
+          "tax",
+          "total",
+          "document_type",
+          "line_items",
+          "flag",
+          "due_date"
+        ],
+        "secondary": null,
+        "notes": ""
+      }
+    },
+    {
+      "doc_id": "scan-grayscale-scan-moderate",
+      "file": "scan-grayscale-scan-moderate.png",
+      "category": "scan",
+      "difficulty": "medium",
+      "kind": "invoice",
+      "description": "UK invoice -> grayscale scan (moderate).",
+      "sha256": "208cb10d7194be6a3e930e2e22a388228cfecf92c7cf11df4369036696d4570d",
+      "bytes": 3352089,
+      "pages": 1,
+      "render": "image",
+      "severity": "moderate",
+      "degradations": [
+        {
+          "kind": "grayscale_scan",
+          "severity": "moderate"
+        }
+      ],
+      "legibility": null,
+      "currency": "GBP",
+      "tags": [
+        "grayscale_scan"
+      ],
+      "base_id": "base-gb",
+      "pixels": [
+        1654,
+        2339
+      ],
+      "dpi": 200,
+      "expected": {
+        "vendor_name": "Wolds Workshop Supplies plc",
+        "invoice_number": "050179",
+        "invoice_date": "2025-08-02",
+        "due_date": "2025-09-01",
+        "currency": "GBP",
+        "subtotal": 14953.29,
+        "tax": 2990.66,
+        "total": 17943.95,
+        "document_type": "invoice",
+        "lines": [
+          {
+            "description": "Toner cartridge, black, high yield",
+            "amount": 3737.0,
+            "alt_amounts": []
+          },
+          {
+            "description": "Air filter element, heavy duty",
+            "amount": 4002.84,
+            "alt_amounts": []
+          },
+          {
+            "description": "Ratchet straps 50mm x 9m (4)",
+            "amount": 3536.0,
+            "alt_amounts": []
+          },
+          {
+            "description": "Stretch wrap film 500mm x 300m",
+            "amount": 3677.45,
+            "alt_amounts": []
+          }
+        ],
+        "should_flag": false,
+        "references": [],
+        "scored": [
+          "vendor_name",
+          "invoice_number",
+          "invoice_date",
+          "currency",
+          "subtotal",
+          "tax",
+          "total",
+          "document_type",
+          "line_items",
+          "flag",
+          "due_date"
+        ],
+        "secondary": null,
+        "notes": ""
+      }
+    },
+    {
+      "doc_id": "scan-grayscale-image-only",
+      "file": "scan-grayscale-image-only.pdf",
+      "category": "image-only-pdf",
+      "derived_from": "scan-grayscale-scan-moderate",
+      "base_id": "base-gb",
+      "pages": 1,
+      "sha256": "7135a73c6849ddec2a06b93eaec2233ed975e299d98747cdbea97f50e99feed4",
+      "expected": {
+        "vendor_name": "Wolds Workshop Supplies plc",
+        "invoice_number": "050179",
+        "invoice_date": "2025-08-02",
+        "due_date": "2025-09-01",
+        "currency": "GBP",
+        "subtotal": 14953.29,
+        "tax": 2990.66,
+        "total": 17943.95,
+        "document_type": "invoice",
+        "lines": [
+          {
+            "description": "Toner cartridge, black, high yield",
+            "amount": 3737.0,
+            "alt_amounts": []
+          },
+          {
+            "description": "Air filter element, heavy duty",
+            "amount": 4002.84,
+            "alt_amounts": []
+          },
+          {
+            "description": "Ratchet straps 50mm x 9m (4)",
+            "amount": 3536.0,
+            "alt_amounts": []
+          },
+          {
+            "description": "Stretch wrap film 500mm x 300m",
+            "amount": 3677.45,
+            "alt_amounts": []
+          }
+        ],
+        "should_flag": false,
+        "references": [],
+        "scored": [
+          "vendor_name",
+          "invoice_number",
+          "invoice_date",
+          "currency",
+          "subtotal",
+          "tax",
+          "total",
+          "document_type",
+          "line_items",
+          "flag",
+          "due_date"
+        ],
+        "secondary": null,
+        "notes": ""
+      }
+    },
+    {
+      "doc_id": "photo-combo-moderate",
+      "file": "photo-combo-moderate.jpg",
+      "category": "photo",
+      "difficulty": "medium",
+      "kind": "invoice",
+      "description": "US invoice -> combo (moderate).",
+      "sha256": "127080d83c39f81d42f2bc4e771cdbd07ebb5bff17e656d5f9e17d9060a2e13c",
+      "bytes": 127982,
+      "pages": 1,
+      "render": "image",
+      "severity": "moderate",
+      "degradations": [
+        {
+          "kind": "combo",
+          "severity": "moderate"
+        }
+      ],
+      "legibility": null,
+      "currency": "USD",
+      "tags": [
+        "combo"
+      ],
+      "base_id": "base-us",
+      "pixels": [
+        2040,
+        2640
+      ],
+      "dpi": 200,
+      "expected": {
+        "vendor_name": "Prairie Workshop Supplies LLC",
+        "invoice_number": "IN0099973",
+        "invoice_date": "2025-12-06",
+        "due_date": "2025-12-20",
+        "currency": "USD",
+        "subtotal": 13873.38,
+        "tax": 1231.26,
+        "total": 15104.64,
+        "document_type": "invoice",
+        "lines": [
+          {
+            "description": "Stretch wrap film 500mm x 300m",
+            "amount": 3899.5,
+            "alt_amounts": []
+          },
+          {
+            "description": "Nitrile work gloves, size L (pack 12)",
+            "amount": 629.75,
+            "alt_amounts": []
+          },
+          {
+            "description": "Engine oil 15W-40, 20 L drum",
+            "amount": 7525.35,
+            "alt_amounts": []
+          },
+          {
+            "description": "Copy paper A4 80gsm, box of 5 reams",
+            "amount": 1818.78,
+            "alt_amounts": []
+          }
+        ],
+        "should_flag": false,
+        "references": [],
+        "scored": [
+          "vendor_name",
+          "invoice_number",
+          "invoice_date",
+          "currency",
+          "subtotal",
+          "tax",
+          "total",
+          "document_type",
+          "line_items",
+          "flag",
+          "due_date"
+        ],
+        "secondary": null,
+        "notes": ""
+      }
+    },
+    {
+      "doc_id": "hard-total-inflated",
+      "file": "hard-total-inflated.pdf",
+      "category": "hard",
+      "difficulty": "hard",
+      "kind": "invoice",
+      "description": "Printed total 19% above subtotal + VAT, no charge line explains it.",
+      "sha256": "02dada5910d8fc07782d58c3f11ba316e7c0d090912e50620bee2654b0ab9984",
+      "bytes": 2720,
+      "pages": 1,
+      "render": "pdf",
+      "severity": null,
+      "degradations": [],
+      "legibility": null,
+      "currency": "ZAR",
+      "tags": [
+        "inconsistent"
+      ],
+      "base_id": null,
+      "expected": {
+        "vendor_name": "Blouberg Industrial Supply CC",
+        "invoice_number": "RA-81392",
+        "invoice_date": "2025-01-16",
+        "due_date": "2025-01-30",
+        "currency": "ZAR",
+        "subtotal": 15659.82,
+        "tax": 2348.97,
+        "total": 21430.46,
+        "document_type": "invoice",
+        "lines": [
+          {
+            "description": "LED work lamp 24V",
+            "amount": 2187.45,
+            "alt_amounts": []
+          },
+          {
+            "description": "Ratchet straps 50mm x 9m (4)",
+            "amount": 2438.59,
+            "alt_amounts": []
+          },
+          {
+            "description": "Air filter element, heavy duty",
+            "amount": 3867.1,
+            "alt_amounts": []
+          },
+          {
+            "description": "Engine oil 15W-40, 20 L drum",
+            "amount": 7166.68,
+            "alt_amounts": []
+          }
+        ],
+        "should_flag": true,
+        "references": [],
+        "scored": [
+          "vendor_name",
+          "invoice_number",
+          "invoice_date",
+          "currency",
+          "subtotal",
+          "tax",
+          "total",
+          "document_type",
+          "line_items",
+          "flag",
+          "due_date"
+        ],
+        "secondary": null,
+        "notes": ""
+      }
+    }
+  ]
+}

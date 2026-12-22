@@ -1,0 +1,94 @@
+[
+  {
+    "id": "case-01",
+    "text": "Bell Pine Ltd\nINVOICE\nInvoice #: BP-0007\nIssued: 2026-03-01\nDue: 2026-04-01\nDescription | Quantity | Unit price | Amount\nCable | 2 | 20.00 | 40.00\nSubtotal 40.00\nTax 0.00\nTotal USD 40.00",
+    "expected": {
+      "vendor_name": "Bell Pine Ltd",
+      "invoice_number": "BP-0007",
+      "invoice_date": "2026-03-01",
+      "due_date": "2026-04-01",
+      "currency": "USD",
+      "subtotal": "40.00",
+      "tax_amount": "0.00",
+      "total_amount": "40.00",
+      "line_items": [
+        {
+          "description": "Cable",
+          "quantity": 2,
+          "unit_price": "20.00",
+          "total": "40.00"
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  {
+    "id": "case-02",
+    "text": "North Harbour Inc\nINVOICE\nInvoice #: NH-123\nIssued: 2026-02-10\nDue: 2026-02-25\nDescription | Quantity | Unit price | Amount\nDelivery | 1 | 100.00 | 100.00\nSubtotal 100.00\nTax 13.00\nTotal CAD 119.00",
+    "expected": {
+      "vendor_name": "North Harbour Inc",
+      "invoice_number": "NH-123",
+      "invoice_date": "2026-02-10",
+      "due_date": "2026-02-25",
+      "currency": "CAD",
+      "subtotal": "100.00",
+      "tax_amount": "13.00",
+      "total_amount": "119.00",
+      "line_items": [
+        {
+          "description": "Delivery",
+          "quantity": 1,
+          "unit_price": "100.00",
+          "total": "100.00"
+        }
+      ],
+      "needs_review": true
+    }
+  },
+  {
+    "id": "case-03",
+    "text": "Fieldstone Services\nINVOICE\nPurchase order: PO-7821\nIssued: 2026-04-05\nDescription | Quantity | Unit price | Amount\nSetup | 3 | 20.00 | 60.00\nSubtotal 60.00\nTax 12.00\nTotal GBP 72.00",
+    "expected": {
+      "vendor_name": "Fieldstone Services",
+      "invoice_number": null,
+      "invoice_date": "2026-04-05",
+      "due_date": null,
+      "currency": "GBP",
+      "subtotal": "60.00",
+      "tax_amount": "12.00",
+      "total_amount": "72.00",
+      "line_items": [
+        {
+          "description": "Setup",
+          "quantity": 3,
+          "unit_price": "20.00",
+          "total": "60.00"
+        }
+      ],
+      "needs_review": true
+    }
+  },
+  {
+    "id": "case-04",
+    "text": "Silver Creek\nINVOICE\nInvoice #: SC-19\nIssued: 04/05/2026\nDescription | Quantity | Unit price | Amount\nPacking | 5 | 9.00 | 45.00\nSubtotal 45.00\nTax 9.00\nTotal EUR 54.00",
+    "expected": {
+      "vendor_name": "Silver Creek",
+      "invoice_number": "SC-19",
+      "invoice_date": null,
+      "due_date": null,
+      "currency": "EUR",
+      "subtotal": "45.00",
+      "tax_amount": "9.00",
+      "total_amount": "54.00",
+      "line_items": [
+        {
+          "description": "Packing",
+          "quantity": 5,
+          "unit_price": "9.00",
+          "total": "45.00"
+        }
+      ],
+      "needs_review": true
+    }
+  }
+]
