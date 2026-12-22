@@ -2,6 +2,8 @@
 
 Extract invoice headers and line items from PDFs and images. The Python API reads native PDF text or uses OCR, calls a text model through OpenRouter, and checks the extracted fields against the document and its arithmetic. A React frontend displays the source evidence and flags invoices for review.
 
+[Watch the invoice extraction demo on YouTube](https://youtu.be/-5XGGIMh5fU)
+
 [Architecture and measured results](docs/architecture.md) explains why two invoices can score 100 and receive different decisions. Run `make explain-routing` after setup to see the policy in action.
 
 ## Run locally
