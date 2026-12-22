@@ -32,3 +32,11 @@ npm --prefix frontend run build
 ## Cloud infrastructure
 
 See the [Terraform setup and test guide](infra/terraform/README.md) for the Cloud Run services, private networking, IAM and mocked infrastructure tests.
+
+## Run with Docker Compose
+
+Install Docker with Compose v2 and Make. Copy `.env.example` to `.env` on first use and set your model key there. Run `make containers-up` to build and start the stateless app in the background. Open http://127.0.0.1:8080.
+
+For persistent invoice history, run `make containers-saved`, then `make containers-user` to create your first workspace and login. This mode uses PostgreSQL on loopback port 55432 and stores original files in `~/.local/share/invoice-extraction-public/originals`. Stop other local apps using ports 8080 or 55432 before starting this copy.
+
+Use `make containers-smoke` to check the running app and OCR without a model call. Use `make containers-down` to stop the app and `make db-down` to stop its database. Both preserve saved data. Run `make help` for the local development commands.

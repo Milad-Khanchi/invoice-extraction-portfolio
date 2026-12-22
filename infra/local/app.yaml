@@ -1,0 +1,29 @@
+name: invoice-public-app
+services:
+  backend:
+    image: invoice-backend:${IMAGE_TAG:-dev}
+    build: ../../backend
+    env_file:
+      - ../../.env
+    environment:
+      INVOICE_MODE: local
+      APP_ORIGIN: http://127.0.0.1:8080
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    stop_grace_period: 2m
+  frontend:
+    image: invoice-frontend:${IMAGE_TAG:-dev}
+    build: ../../frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]

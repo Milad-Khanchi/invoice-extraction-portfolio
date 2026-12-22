@@ -1,0 +1,18 @@
+services:
+  backend:
+    user: "${HOST_UID:?Use make containers-saved}:${HOST_GID:?Use make containers-saved}"
+    environment:
+      INVOICE_MODE: saved
+      DATABASE_URL: postgresql+psycopg://invoice:${INVOICE_DB_PASSWORD:?Run make db-init}@postgres:5432/invoice
+      INVOICE_STORAGE_DIR: /data/originals
+    volumes:
+      - type: bind
+        source: ${ORIGINALS_DIR:?Use make containers-saved}
+        target: /data/originals
+        bind:
+          create_host_path: false
+    networks: [default, database]
+networks:
+  database:
+    external: true
+    name: invoice-public-local_default
